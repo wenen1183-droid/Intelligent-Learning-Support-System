@@ -1,0 +1,36 @@
+# ===== 密钥 / 敏感配置（绝对不能提交）=====
+.env
+*.env
+backend/.env
+*.key
+*.pem
+*.p12
+*.jks
+
+# ===== 构建产物 / 第三方依赖 =====
+backend/target/
+frontend/node_modules/
+frontend/dist/
+node_modules/
+dist/
+*.class
+*.jar
+
+# ===== 运行期数据 / 日志 / 隐私备份 =====
+backend/data/
+backend/db-backup/
+logs/
+*.log
+
+# ===== 本地重复副本（不进仓库）=====
+智能助学系统/
+智能助学系统-源码部署包/
+.screenshots/
+
+# ===== IDE / 系统垃圾 =====
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+desktop.ini

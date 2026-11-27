@@ -1,0 +1,11 @@
+【原题题干】
+{{stem}}
+
+【原题选项】
+{{options}}
+
+【原题答案】
+{{answer}}
+
+【考查知识点】
+{{knowledgeName}}

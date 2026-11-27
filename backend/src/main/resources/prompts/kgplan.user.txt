@@ -1,0 +1,6 @@
+请为以下班级知识图解任务设计内容方案。
+
+图解标题：{{title}}
+知识点：{{knowledgeNames}}
+班级高频错题摘要：{{wrongSummary}}
+需要的图片数量：{{imageCount}} 张

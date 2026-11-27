@@ -1,0 +1,94 @@
+server:
+  port: ${SERVER_PORT:8080}
+  shutdown: graceful
+
+spring:
+  application:
+    name: smartstudy-backend
+  profiles:
+    active: ${APP_ENV:dev}
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/smart_tutor?useUnicode=true&characterEncoding=utf8&serverTimezone=UTC&connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true&allowPublicKeyRetrieval=true&useSSL=false}
+    username: ${DB_USERNAME:app_smart_tutor}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 5000
+  flyway:
+    enabled: true
+    # 数据库已于 P1-D2 手工建表，baseline-version=2 表示 V1/V2 视为已执行
+    baseline-on-migrate: true
+    baseline-version: 2
+    locations: ${DB_MIGRATION_LOCATION:filesystem:../database}
+    validate-on-migrate: true
+  jackson:
+    time-zone: UTC
+    default-property-inclusion: non_null
+  servlet:
+    multipart:
+      max-file-size: ${UPLOAD_MAX_SIZE:20MB}
+      max-request-size: ${UPLOAD_MAX_SIZE:20MB}
+  mvc:
+    problemdetails:
+      enabled: false
+
+mybatis-plus:
+  mapper-locations: classpath*:mapper/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+    # 生产环境不打印 SQL；开发环境在 application-dev.yml 打开
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+  global-config:
+    banner: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+app:
+  demo-mode: ${APP_DEMO_MODE:false}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173}
+  security:
+    jwt:
+      secret: ${JWT_SECRET:}
+      expire-minutes: ${JWT_EXPIRE_MINUTES:120}
+    csrf:
+      enabled: ${CSRF_ENABLED:true}
+    trust-forwarded-headers: ${TRUST_FORWARDED_HEADERS:false}
+    rate-limit:
+      login-per-minute: ${RATE_LIMIT_LOGIN:10}
+      ai-per-minute: ${RATE_LIMIT_AI:20}
+    # SSRF 防护：默认只允许公网 http/https；校内模型等私有地址需在 allowed-hosts 显式授权
+    outbound:
+      allow-private: ${OUTBOUND_ALLOW_PRIVATE:false}
+      allowed-hosts: ${OUTBOUND_ALLOWED_HOSTS:}
+  ai:
+    mode: ${AI_MODE:mock}
+    # 豆包（doubao-seed-evolving）为推理模型，主观题批改/变式生成实测 10-30 秒，25 秒不够用（2026-11-05 接入豆包时调整）
+    timeout-seconds: ${AI_TIMEOUT_SECONDS:90}
+    max-retries: ${AI_MAX_RETRIES:1}
+    llm:
+      base-url: ${AI_LLM_BASE_URL:}
+      api-key: ${AI_LLM_API_KEY:}
+      model: ${AI_LLM_MODEL:}
+    video:
+      provider: ${AI_VIDEO_PROVIDER:mock}
+      base-url: ${AI_VIDEO_BASE_URL:}
+      api-key: ${AI_VIDEO_API_KEY:}
+  storage:
+    upload-dir: ${UPLOAD_DIR:./data/uploads}
+    cleanup-cron: ${STORAGE_CLEANUP_CRON:0 0 3 * * *}

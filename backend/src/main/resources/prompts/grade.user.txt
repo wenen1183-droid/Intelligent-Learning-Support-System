@@ -1,0 +1,14 @@
+【题型】
+{{questionType}}
+
+【题干】
+{{stem}}
+
+【参考答案】
+{{answer}}
+
+【学生作答】
+{{studentAnswer}}
+
+【满分】
+{{maxScore}}

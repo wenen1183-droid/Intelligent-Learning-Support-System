@@ -1,0 +1,24 @@
+logging:
+  level:
+    com.zhuxue.smartstudy: DEBUG
+    org.springframework.security: INFO
+    com.baomidou.mybatisplus: INFO
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+
+# 本地开发：AI 无真实凭据，使用 Mock Provider。
+# 按 P0-A 05 文档约束，mock 模式必须同时开启 demo-mode，审计日志会写入 DEMO-MODE 标记。
+app:
+  demo-mode: ${APP_DEMO_MODE:true}
+  security:
+    csrf:
+      enabled: ${CSRF_ENABLED:true}

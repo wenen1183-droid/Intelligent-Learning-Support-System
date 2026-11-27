@@ -1,0 +1,16 @@
+logging:
+  level:
+    com.zhuxue.smartstudy: INFO
+    org.springframework.security: WARN
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+app:
+  demo-mode: false
+  security:
+    csrf:
+      enabled: true
