@@ -34,3 +34,7 @@ logs/
 .DS_Store
 Thumbs.db
 desktop.ini
+# ===== 本地调试脚本 / 清库 SQL（不提交）=====
+backend/_*.ps1
+backend/_*.sql
+backend/clean_all_test_data.sql
